@@ -12,6 +12,10 @@ docker login
 docker tag posty:v1 ritiklakhwani28/posty:v1
 docker push ritiklakhwani28/posty:v1
 docker pull ritiklakhwani28/posty:v1
+docker volume create blog-posts
+docker run --name posty-persist -p 3000:3000 --mount type=volume,source=blog-posts,target=/app/posts posty:v2
+bind mount connects a folder on your machine directly tpo the path in a container 
+docker run --name posty-app -p 3000:3000 --mount type=bind,source="$(pwd)",target=/app posty:v2
 
 deploying posty
 dokcer build -t posty:v1
